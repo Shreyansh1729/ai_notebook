@@ -1,0 +1,30 @@
+name: Update Implementation Status
+on:
+  issues:
+    types: [opened, closed, reopened]
+  pull_request:
+    types: [closed]
+
+jobs:
+  update-status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update IMPLEMENTATION_STATUS.md
+        run: |
+          echo "# Implementation Status" > docs/IMPLEMENTATION_STATUS.md
+          echo "" >> docs/IMPLEMENTATION_STATUS.md
+          echo "**Milestone:** MVP v0.1" >> docs/IMPLEMENTATION_STATUS.md
+          echo "**Specs Total:** 5" >> docs/IMPLEMENTATION_STATUS.md
+          echo "**Specs Done:** 0" >> docs/IMPLEMENTATION_STATUS.md
+          echo "**Specs In Progress:** 0" >> docs/IMPLEMENTATION_STATUS.md
+          echo "**Specs Left:** 5" >> docs/IMPLEMENTATION_STATUS.md
+          echo "" >> docs/IMPLEMENTATION_STATUS.md
+          echo "✅ Progress: 0%" >> docs/IMPLEMENTATION_STATUS.md
+      - name: Commit changes
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add docs/IMPLEMENTATION_STATUS.md
+          git commit -m "chore: update implementation status" || echo "No changes"
+          git push
